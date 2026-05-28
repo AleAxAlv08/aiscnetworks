@@ -1,0 +1,153 @@
+/* DISEÑO CLARO CON GRADIENTE Y MARCA DE AGUA ESTÁTICA */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1A1A1A; /* Texto oscuro para contrastar */
+    margin: 40px;
+    
+    /* Gradiente difuminado: Mezcla suave pero vibrante entre azul y magenta claro */
+    background: linear-gradient(135deg, #cdecf9 0%, #ffffff 50%, #fbebf3 100%);
+    background-attachment: fixed; /* El difuminado se queda quieto al bajar la página */
+    position: relative; 
+    z-index: 1;
+}
+
+/* Efecto de logo gigante estático (Marca de agua) */
+body::before {
+    content: "";
+    position: fixed; /* Se ancla al centro de la pantalla */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%; /* Tamaño del logo en el fondo */
+    height: 70%;
+    
+    /* Asegúrate de que el nombre aquí sea exactamente igual al de tu imagen */
+    background-image: url('Free (2).png'); 
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    
+    opacity: 0.10; /* Lo hace casi transparente para no estorbar al texto */
+    filter: grayscale(300%); /* Convierte el logo a tonos grises */
+    z-index: -1; /* Lo empuja detrás de todo el contenido */
+}
+
+h1, h2, h3 {
+    color: #0A1B3F; /* Azul marino profundo */
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8); /* Brillo sutil para que el texto resalte sobre el color */
+}
+
+/* Enlaces y contactos */
+a {
+    color: #C2006A; /* Magenta fuerte */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #E6007E; /* Magenta más brillante al pasar el mouse */
+}
+
+li {
+    margin-bottom: 12px;
+    font-size: 1.1em; /* Hace las letras de los servicios un poquito más grandes */
+}
+
+/* --- AJUSTES DE IMÁGENES --- */
+
+/* Controla específicamente tu logotipo superior */
+.logo-principal {
+    width: 200px; /* Un tamaño perfecto para la esquina o centro */
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 10px; /* Suaviza un poco las esquinas de la imagen */
+}
+
+/* Controla todas las demás imágenes (como las de tus trabajos) */
+img {
+    max-width: 100%; /* Evita que las fotos sean más grandes que la pantalla */
+    height: auto;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* --- DISEÑO DE TARJETAS DE SERVICIOS --- */
+
+/* Acomoda las tarjetas una al lado de la otra */
+.contenedor-tarjetas {
+    display: flex;
+    flex-wrap: wrap; /* Si la pantalla es pequeña (celular), las apila hacia abajo */
+    gap: 20px; /* Espacio entre las tarjetas */
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* El diseño visual de la tarjeta blanca */
+.tarjeta {
+    background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco ligeramente transparente */
+    border-radius: 15px; /* Esquinas redondeadas y modernas */
+    padding: 25px; /* Espacio adentro para que el texto respire */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* Sombra elegante que da efecto 3D */
+    flex: 1; /* Hace que ambas tarjetas midan exactamente lo mismo */
+    min-width: 280px; /* Evita que se aplasten en pantallas pequeñas */
+    border-top: 5px solid #00B4D8; /* Una línea azul decorativa en la parte superior */
+}
+
+/* Le quitamos el margen a los h3 dentro de la tarjeta para que se vea más limpio */
+.tarjeta h3 {
+    margin-top: 0;
+}
+/* --- DISEÑO DE GALERÍA --- */
+.galeria-trabajo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Espacio entre las fotos */
+    margin-bottom: 40px;
+}
+
+.galeria-trabajo img {
+    width: 100%;
+    max-width: 350px; /* Tamaño máximo para que no se vean gigantes */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    object-fit: cover; /* Evita que la foto se deforme */
+    margin-top: 0; /* Quitamos el margen anterior para que el flexbox haga el trabajo */
+}
+
+/* --- DISEÑO DE BOTONES DE CONTACTO --- */
+.contenedor-botones {
+    display: flex;
+    gap: 15px; /* Espacio entre los botones */
+    margin-top: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap; /* Permite que bajen de renglón en celulares */
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre el logo y el texto */
+    padding: 12px 25px; /* Tamaño del botón */
+    border-radius: 50px; /* Bordes totalmente redondeados */
+    color: #FFFFFF !important; /* Texto blanco forzado */
+    font-weight: bold;
+    text-decoration: none; /* Quita el subrayado */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombre suave */
+    transition: transform 0.2s, box-shadow 0.2s; /* Animación fluida */
+}
+
+/* Efecto al pasar el mouse por encima */
+.boton:hover {
+    transform: translateY(-3px); /* El botón "salta" un poquito hacia arriba */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Colores específicos */
+.btn-whatsapp {
+    background-color: #25D366; /* Verde oficial de WhatsApp */
+}
+
+.btn-correo {
+    background-color: #0A1B3F; /* Azul marino profundo de tu logo */
+}
